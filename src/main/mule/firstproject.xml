@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<flow name="firstprojectFlow" doc:id="10bbbdd8-1065-4282-9029-e6e8386bcdfd" >
+		<scheduler doc:name="Scheduler" doc:id="b348eae6-ae24-474e-9112-3bb771e976ee" >
+			<scheduling-strategy >
+				<fixed-frequency frequency="10" timeUnit="SECONDS"/>
+			</scheduling-strategy>
+		</scheduler>
+		<set-variable value="#[20 as Number]" doc:name="Set Variable" doc:id="235912ef-3d7d-4516-a113-a875e24ce341" variableName="num1_vars"/>
+		<set-variable value="#[10 as Number]" doc:name="Set Variable" doc:id="ff34957a-d4d8-4214-98e6-1d58e72050fa" variableName="num2_vars"/>
+		<ee:transform doc:name="Transform Message" doc:id="e1d0a397-12b6-4b71-8abd-8249df340f06" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"addition":vars.num1_vars + vars.num2_vars,
+	"substraction" : vars.num2_vars - vars.num1_vars
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="019b063b-51d5-458a-87c5-7c2fa5e2fc3f" message="result of addition and substraction - #[payload]"/>
+	</flow>
+</mule>
